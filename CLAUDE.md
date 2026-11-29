@@ -10,7 +10,7 @@
 
 Three things that share one domain:
 
-1. **Photography portfolio** at `dukhaansin.com/gallery` (the root `dukhaansin.com` currently serves a Bangkok trip itinerary page, `frontend/bangkok.html`) — a public, editorial gallery of albums with full-bleed photos and a masonry lightbox.
+1. **Photography portfolio** at `dukhaansin.com` — a public, editorial gallery of albums with full-bleed photos and a masonry lightbox. (A Bangkok trip itinerary page, `frontend/bangkok.html`, lives at `/bangkok`.)
 2. **Admin CMS** at `dukhaansin.com/admin` — password-gated tool to create albums, upload + reorder + resize photos, and set covers. JWT auth.
 3. **Personal apps** at `dukhaansin.com/app` — standalone Vite + React SPAs:
    - `/app/gym` — a workout + PR + body metrics tracker
@@ -45,9 +45,9 @@ Defined in `vercel.json`:
 
 | URL                         | Serves                                |
 |-----------------------------|----------------------------------------|
-| `/`                         | `frontend/bangkok.html` (Bangkok trip) |
-| `/bangkok`, `/bkk`          | `frontend/bangkok.html` (aliases)      |
-| `/gallery`                  | `frontend/gallery.html` (gallery home) |
+| `/`                         | `frontend/index.html` (gallery home)   |
+| `/gallery`                  | `frontend/index.html` (alias of `/`)   |
+| `/bangkok`, `/bkk`          | `frontend/bangkok.html` (Bangkok trip) |
 | `/album/:slug`              | `frontend/album.html` (photo viewer)   |
 | `/admin`                    | `frontend/admin/index.html`            |
 | `/admin/login`              | `frontend/admin/login.html`            |
@@ -106,8 +106,8 @@ apps/                            # React SPAs (build into frontend/app/)
       App.jsx                    # one-file SPA (~1450 lines, Apple/iOS design language)
 
 frontend/                        # Vercel outputDirectory — everything served static
-  bangkok.html                   # Bangkok trip itinerary — served at / (and /bangkok, /bkk)
-  gallery.html                   # Public gallery home (editorial list of albums) — served at /gallery
+  index.html                     # Public gallery home (editorial list of albums) — served at / (and /gallery)
+  bangkok.html                   # Bangkok trip itinerary — served at /bangkok and /bkk
   album.html                     # Public album viewer (masonry + lightbox)
   404.html                       # Custom 404
   admin/
@@ -341,7 +341,7 @@ Dev servers for previewing before deploy:
 - **Gallery**: `vercel dev --yes --listen 3456` (runs both static + API)
 - **Gym SPA**: `cd apps/gym && npm run dev` (port 5173)
 - **Habits SPA**: `cd apps/habits && npm run dev` (port 5174; proxies `/api` → `localhost:3456`)
-- **Static frontend** (no Vercel login needed): `node scripts/static-server.mjs 3458` serves `frontend/` with `/` → `bangkok.html`
+- **Static frontend** (no Vercel login needed): `node scripts/static-server.mjs 3458` serves `frontend/` with `/` and `/gallery` → `index.html`
 
 Configured in `.claude/launch.json` for `preview_start`.
 
