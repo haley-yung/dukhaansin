@@ -453,7 +453,7 @@ Responsive: drops to 12 cols at 1024px, single column at 600px.
 - **New route**: add to `vercel.json` `rewrites`.
 - **New function**: stay under 12. If adding a new app, extend `api/app/[app].js` rather than a new file.
 - **Redesign**: keep tokens in sync. The gym's `T` object defines the dark palette; the gallery CSS `:root` mirrors it for light.
-- **Cache-busting**: bump `?v=N` on the CSS/JS links in `frontend/index.html` + `frontend/album.html` + the admin pages. Current version: `?v=13`.
+- **Cache-busting**: bump `?v=N` on the CSS/JS links in `frontend/index.html` + `frontend/album.html` + the admin pages. Current version: `?v=15`.
 
 ---
 

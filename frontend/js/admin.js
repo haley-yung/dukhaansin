@@ -211,16 +211,39 @@
   function applyRowSpan(item, grid) {
     const img = item.querySelector('img');
     const doApply = () => {
+      if (!img.naturalWidth) return;
+      // Rows are 1px with no gap; each item carries a 6px margin on every side
+      // (must match .preview-grid / .preview-item in style.css). Measure the
+      // rendered width so column gaps and padding never skew the estimate.
       const span = parseFloat(item.dataset.span) || 1;
       const subcols = spanToSubcols(span);
-      const cellW = grid.clientWidth / SUB_COLS * subcols;
-      const visibleW = cellW - MARGIN * 2;
+      const visibleW = item.clientWidth || (grid.clientWidth / SUB_COLS * subcols - MARGIN * 2);
       const desiredH = img.naturalHeight / img.naturalWidth * visibleW;
       const totalH = Math.ceil(desiredH + MARGIN * 2);
       item.style.gridRowEnd = `span ${Math.max(2, totalH)}`;
     };
     if (img.complete && img.naturalWidth) doApply();
     else img.addEventListener('load', doApply);
+  }
+
+  // Re-measure every tile when the grid's width changes: window resize, or the
+  // vertical scrollbar appearing once the first tiles are sized.
+  let resizeTimer = null;
+  let lastGridWidth = 0;
+  function watchGridResize(grid) {
+    if (grid.dataset.resizeWatched) return;
+    grid.dataset.resizeWatched = '1';
+    lastGridWidth = grid.clientWidth;
+    const reapply = () => {
+      if (grid.clientWidth === lastGridWidth) return;
+      lastGridWidth = grid.clientWidth;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        grid.querySelectorAll('.preview-item').forEach(item => applyRowSpan(item, grid));
+      }, 60);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(reapply).observe(grid);
+    else window.addEventListener('resize', reapply);
   }
 
   function updateItemSpan(item, newSpan, grid, slug) {
@@ -292,6 +315,9 @@
       </div>`;
     }).join('');
 
+    // Record the grid width before sizing: once tiles get heights the page may
+    // grow a scrollbar and narrow the grid, and the observer must notice that.
+    watchGridResize(grid);
     grid.querySelectorAll('.preview-item').forEach(item => applyRowSpan(item, grid));
 
     initPreviewActions(slug);
