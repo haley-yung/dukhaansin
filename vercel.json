@@ -27,8 +27,7 @@
     }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/bangkok.html" },
-    { "source": "/gallery", "destination": "/gallery.html" },
+    { "source": "/gallery", "destination": "/index.html" },
     { "source": "/bangkok", "destination": "/bangkok.html" },
     { "source": "/bkk", "destination": "/bangkok.html" },
     { "source": "/app", "destination": "/app/index.html" },
